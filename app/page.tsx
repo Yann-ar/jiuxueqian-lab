@@ -26,7 +26,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ l
             <p className="price">{snow.platform} · {snow.price[lang]} · {lang === 'zh' ? '无订阅，无账号' : 'No subscription. No account.'}</p>
           </div>
           <figure>
-            <Image src={snow.hero} alt={lang === 'zh' ? 'FlakeSnow 圣诞雪景海报' : 'FlakeSnow Christmas scenes poster'} width={snow.heroW} height={snow.heroH} priority />
+            <Image src={snow.hero} alt={lang === 'zh' ? 'FlakeSnow 北极的雪' : 'FlakeSnow Arctic snow scene'} width={snow.heroW} height={snow.heroH} priority />
             <figcaption>FlakeSnow — {lang === 'zh' ? '圣诞雪景，农历新年前免费领取' : 'Christmas scenes, free until Lunar New Year'}</figcaption>
           </figure>
         </section>
