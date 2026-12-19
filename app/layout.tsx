@@ -4,18 +4,15 @@ import './globals.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.jiuxueqian.xin'),
-  title: { default: '旧学前 Lab', template: '%s｜旧学前 Lab' },
-  description: 'Yann 的独立 App：用 Vellum 记想法，用 TuoTuo 练口语，用 iLoveBook 整理藏书和阅读记录。',
+  title: { default: '旧学前 Lab — Four quiet apps by Yann', template: '%s｜旧学前 Lab' },
+  description: 'FlakeSnow, iLoveBook, Vellum and TuoTuo. Small, calm iOS apps by Yann.',
 }
 
-export const viewport: Viewport = {
-  colorScheme: 'light',
-  themeColor: '#f7f8f4',
-}
+export const viewport: Viewport = { colorScheme: 'light', themeColor: '#F7F3EA' }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="zh-CN">
+    <html lang="en">
       <body>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

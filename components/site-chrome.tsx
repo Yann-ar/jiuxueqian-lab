@@ -1,34 +1,37 @@
-import { ArrowUpRight, Mail } from 'lucide-react'
 import Link from 'next/link'
+import { q, type Lang } from '@/lib/products'
 
 const contact = 'mailto:yesiyang@outlook.com'
 
-export function SiteHeader({ home = false }: { home?: boolean }) {
-  const section = (id: string) => home ? `#${id}` : `/#${id}`
-
+export function SiteHeader({ lang, path }: { lang: Lang; path: string }) {
+  const other: Lang = lang === 'zh' ? 'en' : 'zh'
   return (
-    <header className="site-header">
-      <a className="skip-link" href="#main-content">跳到正文</a>
-      <div className="shell header-inner">
-        <Link className="wordmark" href="/" prefetch={false} aria-current={home ? 'page' : undefined}>
-          旧学前<span lang="en">Lab</span>
+    <header className="site">
+      <div className="shell masthead">
+        <Link className="wordmark" href={`/${q(lang)}`} prefetch={false}>
+          旧学前 Lab<span>Winter 2026 · Four quiet apps by Yann</span>
         </Link>
-        <nav className="primary-nav" aria-label="主导航">
-          <a href={section('apps')}>应用</a>
-          <a href={section('about')}>关于</a>
-          <a href={contact}>联系 <ArrowUpRight size={13} aria-hidden /></a>
+        <nav className="top" aria-label="Main">
+          <Link href={`/${q(lang)}#apps`} prefetch={false}>{lang === 'zh' ? '应用' : 'Apps'}</Link>
+          <Link href={`/${q(lang)}#about`} prefetch={false}>{lang === 'zh' ? '关于' : 'About'}</Link>
+          <a href={contact}>{lang === 'zh' ? '联系' : 'Contact'}</a>
+          <Link href={`${path}${q(other)}`} prefetch={false}>{other === 'zh' ? '中文' : 'EN'}</Link>
         </nav>
       </div>
     </header>
   )
 }
 
-export function SiteFooter() {
+export function SiteFooter({ lang }: { lang: Lang }) {
   return (
-    <footer className="site-footer">
-      <div className="shell footer-inner">
-        <span>© {new Date().getFullYear()} 旧学前 Lab</span>
-        <a className="text-link" href={contact}><Mail size={16} aria-hidden /> 联系 Yann</a>
+    <footer className="site">
+      <div className="shell foot">
+        <span>© {new Date().getFullYear()} 旧学前 Lab · {lang === 'zh' ? '慢慢做，不着急。' : 'Made quietly, one app at a time.'}</span>
+        <nav>
+          <a href="https://bsky.app/profile/yannye.bsky.social">Bluesky</a>
+          <a href="https://www.threads.net/@jiuxueqian">Threads</a>
+          <a href={contact}>{lang === 'zh' ? '联系 Yann' : 'Contact Yann'}</a>
+        </nav>
       </div>
     </footer>
   )
