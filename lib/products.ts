@@ -14,7 +14,7 @@ const wide = (src: string, title: L, body: L, alt: L): Shot => ({ src, w: 1270, 
 export const products: Product[] = [
   {
     slug: 'flakesnow', name: 'FlakeSnow', num: '01',
-    hero: snowPoster, heroW: 760, heroH: 1351,
+    hero: snowPoster, heroW: 760, heroH: 1013,
     category: { en: 'Snow-scene focus timer', zh: '雪景专注计时' }, platform: 'iPhone',
     hook: { en: 'It snows on my phone.', zh: '手机里下雪了。' },
     summary: { en: 'A focus timer where snow piles up while you read.', zh: '专注的时候，窗外慢慢积雪。' },
